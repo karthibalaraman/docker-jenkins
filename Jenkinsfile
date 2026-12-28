@@ -57,6 +57,19 @@ pipeline {
         stage('install'){
             steps {
         echo 'Installing backend dependencies...'
+                sh '''
+    echo "Checking Jenkins workspace..."
+    pwd
+
+    echo "Checking backend files..."
+    ls -la backend/
+
+    echo "Checking Git tracking..."
+    git ls-files backend/package-lock.json
+
+    echo "Checking lockfile..."
+    test -f backend/package-lock.json && echo "LOCKFILE FOUND" || echo "LOCKFILE MISSING"
+'''
 
         sh '''
             docker run --rm \
