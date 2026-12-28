@@ -54,34 +54,21 @@ pipeline {
             }
         }
 
-        stage('install'){
-            steps {
+        stage('Install Dependencies') {
+    steps {
         echo 'Installing backend dependencies...'
-                sh '''
-    echo "Checking Jenkins workspace..."
-    pwd
-
-    echo "Checking backend files..."
-    ls -la backend/
-
-    echo "Checking Git tracking..."
-    git ls-files backend/package-lock.json
-
-    echo "Checking lockfile..."
-    test -f backend/package-lock.json && echo "LOCKFILE FOUND" || echo "LOCKFILE MISSING"
-'''
 
         sh '''
             docker run --rm \
-                -v "$WORKSPACE/backend:/app" \
-                -w /app \
+                --volumes-from jenkins:rw \
+                -w "$WORKSPACE/backend" \
                 node:22-alpine \
                 npm ci
         '''
 
         echo 'Backend dependencies installed successfully.'
     }
-        }
+}
 
         stage('Test') {
     when {
@@ -94,9 +81,9 @@ pipeline {
         echo 'Running backend tests...'
 
         sh '''
-            docker run --rm \
-                -v "$WORKSPACE/backend:/app" \
-                -w /app \
+            d docker run --rm \
+                --volumes-from jenkins:rw \
+                -w "$WORKSPACE/backend" \
                 node:22-alpine \
                 npm test
         '''
