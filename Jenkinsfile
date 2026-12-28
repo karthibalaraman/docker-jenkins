@@ -164,7 +164,7 @@ stage('docker image push'){
                 sh '''
                 docker tag ${BACKEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:backend-${IMAGE_TAG}
 
-                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}backend-:${IMAGE_TAG}
+                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:backend-${IMAGE_TAG}
 
                 '''
             }
