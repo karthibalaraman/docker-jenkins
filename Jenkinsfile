@@ -81,7 +81,7 @@ pipeline {
         echo 'Running backend tests...'
 
         sh '''
-            d docker run --rm \
+            docker run --rm \
                 --volumes-from jenkins:rw \
                 -w "$WORKSPACE/backend" \
                 node:22-alpine \
