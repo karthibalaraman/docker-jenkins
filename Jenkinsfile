@@ -108,6 +108,25 @@ pipeline {
         )
     }
 }
+        stage('build docker images'){
+    parallel {
+        stage('backend image'){
+            steps{
+                sh 'docker build -t ${BACKEND_IMAGE}:${BUILD_NUMBER} ./backend'
+
+            }
+        }
+
+        stage('frontend image'){
+            steps{
+                sh 'docker build -t ${FRONTEND_IMAGE}:${BUILD_NUMBER} ./frontend'
+
+            }
+        }
+
+        
+    }
+}
 
         
     }
