@@ -17,6 +17,8 @@ pipeline {
     BACKEND_IMAGE = 'employee-frontend'
     FRONTEND_IMAGE = 'employee-backend'
     IMAGE_TAG = "${BUILD_NUMBER}"
+    DOCKERHUB_USER = 'karthibalaraman'
+    DOCKERHUB_REPO = 'employee-cicd-docker'
 }
 
     stages {
