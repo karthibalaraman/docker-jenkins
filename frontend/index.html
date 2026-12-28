@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">PEOPLE OPERATIONS</p><h1>Employee Management</h1></div>
+    <span class="status" id="apiStatus">Checking API…</span>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">EMPLOYEE DIRECTORY</p><h2 id="formTitle">Add employee</h2></div>
+      </div>
+      <form id="employeeForm">
+        <input type="hidden" id="employeeId">
+        <div class="form-grid">
+          <label>Full name<input id="name" name="name" required maxlength="100" placeholder="e.g. Priya Kumar"></label>
+          <label>Email<input id="email" name="email" type="email" required maxlength="150" placeholder="name@company.com"></label>
+          <label>Department<input id="department" name="department" required maxlength="100" placeholder="Engineering"></label>
+          <label>Job title<input id="jobTitle" name="jobTitle" required maxlength="100" placeholder="Software Engineer"></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="saveButton">Add employee</button>
+          <button type="button" class="secondary hidden" id="cancelButton">Cancel edit</button>
+        </div>
+        <p class="message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="directory-heading">
+        <div><p class="eyebrow">YOUR TEAM</p><h2>Employees <span class="count" id="employeeCount">0</span></h2></div>
+        <input class="search" id="searchInput" type="search" placeholder="Search employees…">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Job title</th><th>Actions</th></tr></thead>
+          <tbody id="employeeTable"><tr><td colspan="5" class="empty">Loading employees…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="message" id="listMessage" role="status"></p>
+    </section>
+  </main>
+  <footer>Employee Management System · DevOps training project</footer>
+  <script src="app.js"></script>
+</body>
+</html>
