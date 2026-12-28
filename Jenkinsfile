@@ -127,6 +127,48 @@ pipeline {
         
     }
 }
+        stage('Docker Hub Login') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerhub-employee',
+                usernameVariable: 'DOCKER_USER',
+                passwordVariable: 'DOCKER_PASSWORD'
+            )
+        ]) {
+            sh '''
+                echo "$DOCKER_PASSWORD" | docker login \
+                    -u "$DOCKER_USER" \
+                    --password-stdin
+            '''
+        }
+    }
+}
+
+stage('docker image push'){
+    parallel{
+        stage('frontend push'){
+            steps{
+                sh '''
+                docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:frontend-${IMAGE_TAG}
+
+                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:frontend-${IMAGE_TAG}
+
+                '''
+            }
+        }
+        stage('backend push'){
+            steps{
+                sh '''
+                docker tag ${BACKEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:backend-${IMAGE_TAG}
+
+                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:backend-${IMAGE_TAG}
+
+                '''
+            }
+        }
+    }
+}
 
         
     }
