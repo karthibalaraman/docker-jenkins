@@ -150,9 +150,9 @@ stage('docker image push'){
         stage('frontend push'){
             steps{
                 sh '''
-                docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:frontend-${IMAGE_TAG}
+                docker tag ${FRONTEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:${IMAGE_TAG}
 
-                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:frontend-${IMAGE_TAG}
+                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:${IMAGE_TAG}
 
                 '''
             }
@@ -160,9 +160,9 @@ stage('docker image push'){
         stage('backend push'){
             steps{
                 sh '''
-                docker tag ${BACKEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:backend-${IMAGE_TAG}
+                docker tag ${BACKEND_IMAGE}:${IMAGE_TAG} ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:${IMAGE_TAG}
 
-                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:backend-${IMAGE_TAG}
+                docker push  ${DOCKERHUB_USER}/${DOCKERHUB_REPO}:${IMAGE_TAG}
 
                 '''
             }
