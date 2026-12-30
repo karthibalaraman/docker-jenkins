@@ -187,22 +187,31 @@ stage('docker image push'){
         }
     }
 }
-        stage('Deploy Application') {
+        
+stage('Deploy Application') {
     steps {
         echo "Deploying to ${params.DEPLOY_ENV}..."
 
-        sh '''
-            export IMAGE_TAG=${IMAGE_TAG}
-            export DOCKERHUB_USER=${DOCKERHUB_USER}
+        withCredentials([
+            file(credentialsId: 'employee-env', variable: 'ENV_FILE')
+        ]) {
+            sh '''
+                set -e
 
-            docker compose pull
+                cp "$ENV_FILE" .env
 
-            docker compose up -d
-        '''
+                export IMAGE_TAG=${IMAGE_TAG}
+                export DOCKERHUB_USER=${DOCKERHUB_USER}
+
+                docker compose pull
+                docker compose up -d
+            '''
+        }
 
         echo 'Application deployment completed.'
     }
 }
+
         stage('Health Check') {
     steps {
         echo 'Checking application health...'
