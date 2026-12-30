@@ -171,6 +171,22 @@ stage('docker image push'){
         }
     }
 }
+        stage('Deployment Approval') {
+    when {
+        expression {
+            params.DEPLOY_ENV == 'production'
+        }
+    }
+
+    steps {
+        timeout(time: 5, unit: 'MINUTES') {
+            input(
+                message: "Approve deployment to ${params.DEPLOY_ENV}?",
+                ok: 'Deploy'
+            )
+        }
+    }
+}
 
         
     }
