@@ -200,6 +200,8 @@ stage('Deploy Application') {
 
                 cp "$ENV_FILE" .env
 
+                grep '^MYSQL_DATABASE=' "$ENV_FILE"
+
                 export IMAGE_TAG=${IMAGE_TAG}
                 export DOCKERHUB_USER=${DOCKERHUB_USER}
 
