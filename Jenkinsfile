@@ -203,6 +203,28 @@ stage('docker image push'){
         echo 'Application deployment completed.'
     }
 }
+        stage('Health Check') {
+    steps {
+        echo 'Checking application health...'
+
+        sh '''
+            sleep 10
+
+            docker compose ps
+
+            docker inspect app_db \
+                --format='Database status: {{.State.Health.Status}}'
+
+            docker inspect app_backend \
+                --format='Backend status: {{.State.Health.Status}}'
+
+            docker exec app_frontend \
+                wget -q -O- http://127.0.0.1/
+        '''
+
+        echo 'Health checks completed.'
+    }
+}
 
         
     }
