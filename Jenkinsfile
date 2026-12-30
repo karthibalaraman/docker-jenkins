@@ -187,6 +187,22 @@ stage('docker image push'){
         }
     }
 }
+        stage('Deploy Application') {
+    steps {
+        echo "Deploying to ${params.DEPLOY_ENV}..."
+
+        sh '''
+            export IMAGE_TAG=${IMAGE_TAG}
+            export DOCKERHUB_USER=${DOCKERHUB_USER}
+
+            docker compose pull
+
+            docker compose up -d
+        '''
+
+        echo 'Application deployment completed.'
+    }
+}
 
         
     }
